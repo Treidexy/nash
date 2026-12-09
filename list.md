@@ -32,6 +32,7 @@
 ### types
 - struct `struct '0x45 Vec2 ( x: f64 align 16, y: f64 align 8 size 8, )` align?
 - trait `trait Add<T: @type> { let OutType: @type; fn add(self, T) -> OutType; }`
+- tags `tag writeable; let fs: writeable File = ...; write-shakespeare(writeable fs);` need to be restated every fn call (`write-shakespeare(fs)` is invalid)
 - implicit type `fn add(x: .) -> .`
 - see abstraction::slated traits
 - enum `enum Number ( One = 1, Two, Three = 3, Four, )`
