@@ -30,12 +30,12 @@
 - cool example: `fn &0x401000 '0xff _start(argc (%rsp[0]): i32, argv (%rsp[8]): [*u8; argc]) -> ! {}`?
 - default args `fn peek(offset: i64 = 0);`
 ### types
-- struct `struct Vec2 (0x40) ( x: f64 align 16, y: f64 align 8 size 8, )`
-- trait `trait Add<T: type> { let OutType: type; fn add(self, T) -> OutType; }`
+- struct `struct '0x45 Vec2 ( x: f64 align 16, y: f64 align 8 size 8, )` align?
+- trait `trait Add<T: @type> { let OutType: @type; fn add(self, T) -> OutType; }`
 - implicit type `fn add(x: .) -> .`
 - see abstraction::slated traits
-- enum `enum Number ( One: 1, Two, Three: 3, Four, )`
-- samesh enum `enum Number ( One: 2, Two: 3 ( name: String ), )`
+- enum `enum Number ( One = 1, Two, Three = 3, Four, )`
+- enum unions `enum Number ( Poor, Rish(wallet: f67), )`
 - flags `enum @flags Perms ( Read = 0, Write = 1, Exec = 2, ReadWrite = Perms::Read | Perms::Write /* 0b011 */ )`? // use number to specify idx of bit
 - samesh (unions) `@samesh Vec2, struct ( u64, u64 );`?
 - shadow? `struct TypeId = u64;`
@@ -48,21 +48,23 @@
 - struct of `let old_state: struct &game_state;`
 - fn type `fn (0x64) (x: u64) -> (y?: u64)` // 0x64 byte function struct
 - volatile return `fn read(std::io::File) -> (mut contents: String)`
+- mut type `let x: mut i32;`
 ### variables
 - immutible by default
 - explicit undefined initialization `let x: u32; // not allowed` vs `let x: u32 = ?; // yes allowed`
 - register+ `let ptr %ax: *u8 = ?;`
-- global (constants) `const str: u64 = "";`, `const mut block: [u8; 64] = [2u8; 64];`?
+- global (constants) `const str: u64 = "";`, `const block: mut [u8; 64] = [2u8; 64];`?
 - eval var `let curr => self.src[self.pos];`
-- unleash `with self; print(name);` same as `print(self.name);`
+- unleash `use self; print(name);` same as `print(self.name);`
 ### expressions
 - array indexing `array[idx]` or `array[] == array[0]`
-- deref? `*p` equivalent to `p[]`
-- addr of `&p`
+- deref? `*p` equivalent to `p.*`
+- addr of `at p`
 - pass/transfer ownership `^mystring`
 - comptime eval `let pi = const arcsin(0);`
 - array/slice init `[0, 1, 2, 3]`
 - casting `f64::from(0xff77)` `0xff77.into<f64>()`
+- slating `let x = (hungry = true, sad = true); let y = x[sad = false];`
 - match `match food { Lasagna => ..., Pizza => ..., _ => ... }`
 ### responsibility
 - reference by default `fn count(x)` here `x` is a reference
