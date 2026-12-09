@@ -11,10 +11,10 @@
 ### abstraction
 - templates? ~ obselete by trait system?? `fn min<T>(a: T, b: T) -> T`
 - quasi syntax sugar `fn min(a:,b: quasi Integer)` same as `fn min(a:,b: Into<impl Integer>)`
-- trait of impl `trait Int { fn inc(mut self); }` `impl Int { fn inc(mut self) { self++; } }`
+- impl of trait `trait Int { fn inc(mut self); }` `impl Int { fn inc(mut self) { self++; } }`
+- traits in context (algebras, dirty traits) `trait Field: Add, Mul { /* somehow encode distributive property */ }`
 ### functions
 - special functions? `fn @special climb(code: i32)` `impl climb(code = 69) { ... }`
-- owned parameter `fn (mine: &String)`? or `fn (&mine: String)`?
 - nameless params `fn(param: u64, u64)`
 - repeated params `fn(an-int:, another-int: i32)`
 - multi-return `fn(param) -> (a, b)`
@@ -63,6 +63,7 @@
 - comptime eval `let pi = const arcsin(0);`
 - array/slice init `[0, 1, 2, 3]`
 - casting `f64::from(0xff77)` `0xff77.into<f64>()`
+- match `match food { Lasagna => ..., Pizza => ..., _ => ... }`
 ### responsibility
 - reference by default `fn count(x)` here `x` is a reference
 - borrow `fn manage(&object)` here fn takes ownership then returns it
@@ -71,7 +72,7 @@
 - unknown literal `?`
 - implicit literal `.`
 - panic literal `!`
-- ignored literal `_`
+- unused literal `_`
 - meta literal ``let fs = `std::filesystem`;``
 - seperators `0b11100010_00011010`
 - hex/bin floats `0xff794201_f32` // `_` required
