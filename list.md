@@ -1,39 +1,38 @@
 ### symbols
 - auto file namespace (like `cargo`-ish)
-- reference symbol `let fs => std::filesystem;`
 - easy linking?
-- multiple names `fn absolute_value abs(?) -> ?`, `let game, g = Game::new();`
+- multiple names `fn absolute-value abs(?) -> ?`, `let game, g = Game::new();`
 - private by default (explicit `pub`)
 - delete name `no std::filesystem;`
 - friend `struct Bogus ( pub[Fred, Joe] my_thing: u32 ) struct Fred {} struct Joe {}`
-- abstract symbol `let mut thing = $getHat; if no_hat() { thing = $getHair; } mynamespace::MyStruct::(thing)(self);` evals to `mynamespace::MyStruct::getHat(self) else no_hat() { mynamespace::MyStruct::getHair(self) }`
-- weird name `let ``space case rocks`` = 69_420;` // single `, but markdown sucks
+- friend group `struct Bogus ( pub[Plebs] my_thing: u32 ) struct Fred {} struct Joe {} let Plebs = [Fred, Joe];`
+- abstract symbol `let mut thing = $get-hat; if no-hat() { thing = $get-hair; } my-namespace::MyStruct::(thing)(self);` evals to `if no-hat() { my-namespace::MyStruct::get-hair(self) } else my-namespace::MyStruct::get-hat(self)`
+- kebab case `let kebab-case-rocks = 69_420;`
 ### abstraction
 - templates? ~ obselete by trait system?? `fn min<T>(a: T, b: T) -> T`
-- depleeted functions `fn min(a: impl Integer, b: @skele Integer, c: dyn Integer) -> ?`
-- depleeted structs `impl Integer` = `T: Integer` vs `@skele Integer = struct ( func: *fn(), )` vs `dyn Integer` = `struct ( self: *u8, skele: @skele Integer, )`?
+- quasi syntax sugar `fn min(a:,b: quasi Integer)` same as `fn min(a:,b: Into<impl Integer>)`
 - trait of impl `trait Int { fn inc(mut self); }` `impl Int { fn inc(mut self) { self++; } }`
 ### functions
 - special functions? `fn @special climb(code: i32)` `impl climb(code = 69) { ... }`
 - owned parameter `fn (mine: &String)`? or `fn (&mine: String)`?
 - nameless params `fn(param: u64, u64)`
-- abstract (code determined) return value `fn() -> ?`
-- abstract params `fn(param: ?) -> i32`
-- multi-return `fn(param: ?) -> (a: i32, b: ?)`
-- optional return `fn() -> (a?: i32)`
+- repeated params `fn(an-int:, another-int: i32)`
+- multi-return `fn(param) -> (a, b)`
+- optional return `fn() -> (a: ?i32)`
 - one-liner `fn muladd(a: f64, b: f64, c: f64) -> a + b * c;`
-- lambda `fn() -> (?) { ... }`
+- lambda `fn() -> ? { ... }`
 - scope function? `fn something(p: *u8) { fn' count_len(p) -> (len: u64) { len = 0; loop p[len] != 0 { len++; } } }`
-- named arguments `make_rect(top: 0, left: 0, bottom: 100, right: 64)`?
-- slated functions `let square = pow(, 2);`+
-- fixed len fn/scope `fn' (0x1000) my_scope()` // function is code + padding to make 0x1000 bytes long total
-- fixed address `fn &(0x401000) _start()` or `fn &(&get_cheese + 0x5500) eat_cheese()`
+- named arguments `make-rect(top: 0, left: 0, bottom: 100, right: 64)`?
+- slated functions `fn square = pow(, 2);` or `fn square = pow[exp = 4]`
+- fixed len fn/scope `fn '0x1000 my_scope()` // function is code + padding to make 0x1000 bytes long total
+- fixed address `fn &0x401000 _start` or `fn &(&get_cheese + 0x5500) eat_cheese()`
 - no return `fn panic(msg: *struct String) -> !;`
-- cool example: `fn &(0x401000) (0xff) _start(argc (%rsp[0]): i32, argv (%rsp[8]): [*u8; argc]) -> ! {}`?
+- cool example: `fn &0x401000 '0xff _start(argc (%rsp[0]): i32, argv (%rsp[8]): [*u8; argc]) -> ! {}`?
 - default args `fn peek(offset: i64 = 0);`
 ### types
 - struct `struct Vec2 (0x40) ( x: f64 align 16, y: f64 align 8 size 8, )`
 - trait `trait Add<T: type> { let OutType: type; fn add(self, T) -> OutType; }`
+- implicit type `fn add(x: .) -> .`
 - see abstraction::slated traits
 - enum `enum Number ( One: 1, Two, Three: 3, Four, )`
 - samesh enum `enum Number ( One: 2, Two: 3 ( name: String ), )`
@@ -64,7 +63,16 @@
 - comptime eval `let pi = const arcsin(0);`
 - array/slice init `[0, 1, 2, 3]`
 - casting `f64::from(0xff77)` `0xff77.into<f64>()`
+### responsibility
+- reference by default `fn count(x)` here `x` is a reference
+- borrow `fn manage(&object)` here fn takes ownership then returns it
+- take `fn cash-in(^money)`
 ### literals
+- unknown literal `?`
+- implicit literal `.`
+- panic literal `!`
+- ignored literal `_`
+- meta literal ``let fs = `std::filesystem`;``
 - seperators `0b11100010_00011010`
 - hex/bin floats `0xff794201_f32` // `_` required
 - multiline string by default
@@ -86,4 +94,4 @@
 - delete keyword `no if`  // `@if` is still usable
 - ERROR HANDLING???
 - pass by reference is default (ownership transfer must be explicit)
-- auto enum detection `enum LongName { Yes, No, Maybe, } fn do_thing(x: i32) -> LongName { return match x { 0 => Yes, 1 => No, 2 => LongName::Maybe, } }`
+- auto enum detection `enum LongName { Yes, No, Maybe, } fn do_thing(x: i32) -> LongName { return match x { 0 => .Yes, 1 => .No, 2 => LongName::Maybe, } }`
